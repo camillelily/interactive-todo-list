@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de Tarefas</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <h1 class="title">Lista de Tarefas</h1>
+
+  <div class="quadroTarefas">
+    <ul class="Tarefas">
+      <li><input type="checkbox"> Estudar</li>
+      <li><input type="checkbox"> Ir a academia</li>
+      <li><input type="checkbox"> Ir ao mercado</li>
+      <li><input type="checkbox"> Fazer marmita</li>
+    </ul>
+  </div>
+
+  <h2 class="subtitulo">Adicionar nova tarefa:</h2>
+  <div class="adcTarefa">
+    <input type="text" name="novaTarefa" id="novaTarefa" placeholder="Adicione a nova tarefa aqui" />
+    <button onclick="AdicionarTarefa()">Adicionar</button>
+  </div>
+
+  <script>
+    function AdicionarTarefa() {
+      const novaTarefa = document.getElementById("novaTarefa").value.trim();
+      if (novaTarefa === "") return;
+
+      const ul = document.querySelector(".Tarefas");
+      const li = document.createElement("li");
+      li.innerHTML = `<input type="checkbox"> ${novaTarefa} <button onclick="removerTarefa(this)">Remover</button>`;
+      ul.appendChild(li);
+
+      document.getElementById("novaTarefa").value = "";
+    }
+
+    function removerTarefa(botao) {
+      const li = botao.parentElement;
+      li.remove();
+    }
+  </script>
+</body>
+</html>
